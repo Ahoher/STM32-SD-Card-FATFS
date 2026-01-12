@@ -1,0 +1,44 @@
+# IDE和编辑器配置
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Keil MDK编译输出
+*.uvguix.*
+Objects/
+Listings/
+build/
+*.axf
+*.hex
+*.bin
+*.elf
+*.map
+
+# 编译中间文件
+*.o
+*.obj
+*.lib
+*.a
+*.lnp
+*.plg
+*.cod
+*.bak
+*.crf
+*.d
+*.sbr
+
+# 临时文件
+*.tmp
+*.log
+nul
+
+# 系统文件
+Thumbs.db
+Desktop.ini
+
+# 项目特定文件
+Project_old.*
+Project.code-workspace

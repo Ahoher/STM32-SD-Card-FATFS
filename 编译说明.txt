@@ -1,0 +1,72 @@
+========================================
+STM32 SD卡读写项目 - 编译说明
+========================================
+
+项目已配置完成，可以直接在Keil MDK-ARM中编译。
+
+【编译步骤】
+1. 打开 Keil MDK-ARM
+2. 打开项目文件: Project.uvprojx
+3. 点击 "Build" 或按 F7 编译
+
+【项目结构】
+├── FATFS/          # FATFS文件系统 (8个文件)
+├── Hardware/       # 硬件驱动 (SDdriver, MySPI, UART等)
+├── User/           # 用户代码 (main.c, fatfs.c, user_diskio.c)
+├── Library/        # STM32标准库
+├── Start/          # 启动文件
+└── System/         # 系统文件 (Delay)
+
+【已添加的文件】
+FATFS组:
+  - ff.c, ff.h
+  - ff_gen_drv.c, ff_gen_drv.h
+  - diskio.h, integer.h
+  - ffconf.h, user_diskio.h
+
+User组:
+  - main.c (主程序 + 测试)
+  - fatfs.c, fatfs.h (FATFS初始化)
+  - user_diskio.c (磁盘驱动接口)
+
+【包含路径】
+已添加: .\FATFS
+
+【硬件连接】
+PA4 - SD卡CS (片选)
+PA5 - SPI时钟 (SCK)
+PA6 - SPI输入 (MISO)
+PA7 - SPI输出 (MOSI)
+
+PA9 - UART TX
+PA10 - UART RX
+
+【程序功能】
+1. SPI初始化测试
+2. SD卡SPI接口测试
+3. SD卡初始化测试
+4. FATFS文件系统测试
+5. 持续写入测试 (每2秒写入一次)
+
+【串口输出】
+波特率: 115200
+格式: 8N1 (8数据位, 无校验, 1停止位)
+
+【常见问题】
+1. 编译错误"找不到文件":
+   - 检查包含路径是否包含 .\FATFS
+   - 确认所有文件都在正确位置
+
+2. SD卡初始化失败:
+   - 检查SPI引脚连接
+   - 确认CS引脚配置正确
+   - 检查SD卡是否已格式化为FAT32
+
+3. 文件系统挂载失败:
+   - 确认SD卡已格式化
+   - 检查SD卡是否正确插入
+
+【完成时间】
+2026-01-12
+
+项目已配置完成，可直接编译使用！
